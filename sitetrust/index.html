@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiteTrust investor deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,300..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an investor deck that behaves like the product: calm, exact, every number live.
+   IDEA: a building site's drawing set brought to life; each slide is a sheet you can press, drag and hold.
+   PICTURE: a 3D house that builds stage by stage while escrow pays out, then money, splits and growth drawn as motion.
+   COLOUR and TYPE: SiteTrust navy ink on site-paper, safety yellow for action, green only for money released. Archivo, wide for display.
+   LAYOUT: full-screen slides moving sideways, picture large on one side, the claim and its controls on the other. */
+:root{color-scheme:light;--paper:#F3F4EF;--paper2:#E9EBE3;--ink:#13294B;--ink2:#2C4266;--muted:#5E6A79;--line:#C9CFC4;--y:#F2B705;--y2:#FFF4CC;--g:#1E7A57;--g2:#DDF0E6;--r:#B3261E;--r2:#FBE4E1;--blue:#6B8CC7;--orange:#C9622F;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:16px/1.5 'Archivo',system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit}
+a{color:var(--ink)}
+#deck{display:flex;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;position:relative;padding:clamp(56px,8vh,96px) clamp(18px,5vw,80px) 56px;
+ background-image:linear-gradient(rgba(19,41,75,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(19,41,75,.045) 1px,transparent 1px);background-size:32px 32px}
+.slide.dark{background-color:var(--ink);color:#fff;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px)}
+.wrap{max-width:1320px;margin:0 auto;height:100%;display:flex;flex-direction:column}
+.grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;flex:1}
+.grid2.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+h1,h2{font-weight:780;font-stretch:112%;letter-spacing:-.025em;line-height:1.04;margin:0 0 18px;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,72px)}
+h2{font-size:clamp(30px,3.6vw,52px)}
+h3{font-size:20px;font-weight:680;margin:0 0 6px;font-stretch:104%}
+p.lead{font-size:clamp(17px,1.4vw,20px);color:var(--ink2);max-width:52ch;margin:0 0 22px}
+.dark p.lead{color:#C9D3E3}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.dark .note{color:#9DAAC0}
+.src{font-size:13px;color:var(--muted)}
+.chapter{display:inline-flex;gap:10px;align-items:center;font-size:15px;font-weight:620;color:var(--ink2);margin-bottom:18px}
+.chapter i{width:28px;height:4px;background:var(--y);border-radius:2px}
+.dark .chapter{color:#C9D3E3}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font-weight:620;cursor:pointer;transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.y{background:var(--y);border-color:var(--y);color:var(--ink)}
+.dark .btn.ghost{color:#fff;border-color:#fff}
+.btn:focus-visible,.chip:focus-visible,.flip:focus-visible,input:focus-visible,.node:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-weight:560;font-size:15px}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.panel{background:#fff;border:1.5px solid var(--ink);border-radius:14px;box-shadow:0 24px 50px -30px rgba(19,41,75,.45)}
+input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;margin-bottom:12px}
+.ctl label{font-size:14px;font-weight:560;color:var(--ink2)}
+.ctl output{font-weight:700;font-size:15px;text-align:right}
+.ctl input{grid-column:1/-1}
+/* nav */
+#nav{transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .35s;position:fixed;left:0;right:0;bottom:0;height:72px;display:flex;align-items:center;gap:14px;padding:0 clamp(14px,3vw,40px);background:rgba(243,244,239,.92);backdrop-filter:blur(8px);border-top:1.5px solid rgba(19,41,75,.2);z-index:20}
+#nav .brand{display:flex;align-items:center;gap:8px;font-weight:700}
+#nav .brand svg{width:26px;height:26px}
+#dots{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+#dots button{width:26px;height:6px;border:0;border-radius:3px;background:rgba(19,41,75,.18);cursor:pointer;padding:0;position:relative}
+#dots button::after{content:"";position:absolute;inset:-12px -2px}
+#dots button.on{background:var(--y)}
+#dots button.done{background:var(--ink)}
+#nav .arrows{display:flex;gap:8px}
+#nav .arrows button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;cursor:pointer;display:grid;place-items:center}
+#title{font-size:14px;color:var(--muted);min-width:190px;text-align:right}
+#nav.hid{transform:translateY(100%);opacity:0;pointer-events:none}
+#peek{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:19;display:flex;gap:6px;align-items:center;padding:6px 12px;border-radius:999px;background:rgba(19,41,75,.82);color:#fff;font-size:12.5px;border:0;cursor:pointer;opacity:0;transition:opacity .35s}
+#peek.on{opacity:.9}
+#peek b{font-weight:650}
+#prog{position:fixed;left:0;top:0;height:4px;background:var(--y);z-index:21;transition:width .4s}
+/* reveal on enter */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.on .rv{opacity:1;transform:none}
+.on .rv.d1{transition-delay:.1s}.on .rv.d2{transition-delay:.2s}.on .rv.d3{transition-delay:.3s}.on .rv.d4{transition-delay:.4s}.on .rv.d5{transition-delay:.5s}
+/* hero */
+#s-hero .stage3d{position:relative;height:min(62vh,600px);border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 60% 30%,#fff 0,#EEF0EA 60%,#E3E6DD 100%);border:1.5px solid var(--ink)}
+#hero3d{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.hud{position:absolute;left:14px;right:14px;bottom:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;pointer-events:none}
+.hud>*{pointer-events:auto}
+.meter{background:rgba(255,255,255,.94);border:1.5px solid var(--ink);border-radius:10px;padding:8px 12px;min-width:150px}
+.meter span{display:block;font-size:12px;color:var(--muted)}
+.meter b{font-size:22px;font-stretch:108%}
+.meter.g b{color:var(--g)}
+.stages{display:flex;gap:6px;margin:14px 0 0;flex-wrap:wrap}
+.stages span{font-size:13px;padding:5px 10px;border-radius:999px;border:1.5px solid var(--line);background:#fff;transition:all .3s}
+.stages span.now{border-color:var(--y);background:var(--y2);font-weight:650}
+.stages span.done{border-color:var(--g);background:var(--g2);color:var(--g);font-weight:650}
+.hint{position:absolute;right:14px;top:12px;font-size:13px;color:var(--muted);background:rgba(255,255,255,.85);padding:4px 10px;border-radius:999px}
+.fallback{position:absolute;inset:0;display:none;place-items:center}
+/* problem */
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:3px solid var(--ink);margin-top:10px}
+.fact{padding:16px 22px 14px 0;border-bottom:1.5px solid var(--line)}
+.fact:nth-child(2n){padding-left:24px;border-left:1.5px solid var(--line)}
+.fact .big{font-size:clamp(36px,4.2vw,62px);font-weight:800;font-stretch:115%;letter-spacing:-.03em;line-height:1}
+.fact p{margin:8px 0 4px;font-size:16px;max-width:42ch}
+.stamp{display:inline-block;margin-top:18px;font-size:clamp(20px,2.2vw,30px);font-weight:760;font-stretch:110%;color:var(--r);border:3px solid var(--r);padding:8px 18px;border-radius:6px;transform:rotate(-2deg) scale(1.6);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1) 1.3s,opacity .2s 1.3s}
+.on .stamp{transform:rotate(-2deg) scale(1);opacity:1}
+/* opportunity map */
+.mapfig{position:relative;aspect-ratio:16/10;width:100%}
+.mapfig svg{position:absolute;inset:0;width:100%;height:100%}
+.bigfig{font-size:clamp(54px,7vw,104px);font-weight:820;font-stretch:118%;letter-spacing:-.035em;line-height:.95;color:var(--y)}
+/* one record */
+.orbit{position:relative;aspect-ratio:1;width:min(100%,500px,calc(100vh - 430px));min-width:280px;margin:auto}
+.orbit svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.node{position:absolute;transform:translate(-50%,-50%);width:122px;min-height:44px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--ink);background:#fff;font-size:13px;font-weight:620;line-height:1.2;cursor:pointer;text-align:center;transition:background .2s,transform .2s,box-shadow .2s}
+.node.on{background:var(--y);transform:translate(-50%,-50%) scale(1.08);box-shadow:0 10px 24px -10px rgba(19,41,75,.6)}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;text-align:center;font-weight:700;font-size:15px;line-height:1.2;padding:16px}
+.core svg{width:38px;height:38px;margin:0 auto 6px;display:block}
+.screen{border-radius:12px;overflow:hidden;border:1.5px solid var(--ink);background:#fff;box-shadow:0 30px 60px -34px rgba(19,41,75,.6)}
+.screen .bar{height:28px;background:#EEF0EC;border-bottom:1px solid #D6DAD2;display:flex;align-items:center;gap:6px;padding:0 12px}
+.screen .bar i{width:9px;height:9px;border-radius:50%;background:#C9CEC6}
+.screen img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.cap{margin-top:12px;font-size:16px}
+.cap b{display:block;font-size:19px;margin-bottom:2px}
+/* money flow */
+.flow{position:relative}
+.vault{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.box{background:#fff;border:1.5px solid var(--ink);border-radius:12px;padding:14px}
+.box span{font-size:13px;color:var(--muted);display:block}
+.box b{font-size:clamp(20px,2vw,28px);font-stretch:108%}
+.steps{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}
+.step{flex:1 1 150px;border:1.5px dashed var(--line);border-radius:12px;padding:12px;background:rgba(255,255,255,.6)}
+.step.ok{border:1.5px solid var(--g);background:var(--g2)}
+.step small{display:block;color:var(--muted);font-size:13px}
+.hold{position:relative;overflow:hidden;background:var(--g);border-color:var(--g);color:#fff;min-width:260px;justify-content:center;user-select:none;-webkit-user-select:none;touch-action:none}
+.hold i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.28)}
+.hold:disabled{opacity:.45;cursor:not-allowed}
+.hold.done{opacity:1;background:var(--g)}
+.hold.done i{width:100%!important}
+.split{display:flex;height:64px;border-radius:12px;overflow:hidden;border:1.5px solid var(--ink);margin-top:16px;background:#fff}
+.split div.sm span,.split div.sm b{visibility:hidden}
+.split div{display:flex;flex-direction:column;justify-content:center;padding:0 10px;color:#fff;font-size:13px;font-weight:620;white-space:nowrap;overflow:hidden;transition:flex-basis .9s cubic-bezier(.2,.7,.2,1);flex:0 0 0}
+.split div b{font-size:16px}
+.legendrow{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:14px}
+.legendrow span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.coin{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--y);border:2px solid var(--ink);pointer-events:none;z-index:3}
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.flip{perspective:1000px;height:clamp(118px,17vh,160px);cursor:pointer;border:0;background:none;padding:0;text-align:left}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip.f .in{transform:rotateY(180deg)}
+.flip .fa,.flip .ba{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;border:1.5px solid var(--ink);padding:12px 14px;display:flex;flex-direction:column}
+.flip .fa{background:#fff}
+.flip .ba{background:var(--ink);color:#fff;transform:rotateY(180deg);font-size:13.5px;line-height:1.4;overflow:hidden}
+.flip .ba b{color:var(--y)}
+.flip .fa .ic{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:9px;background:var(--y2);display:grid;place-items:center}
+.flip .fa h3{margin-top:auto;font-size:17px;padding-right:40px}
+.flip .fa .ic svg{width:24px;height:24px}
+.flip .price{font-size:17px;line-height:1.25;font-weight:760;font-stretch:108%;margin-top:4px}
+.flip .who{font-size:12.5px;color:var(--muted)}
+.flip.dim{opacity:.25;transform:scale(.97)}
+.flip{transition:opacity .3s,transform .3s}
+/* price explorer */
+.sky{display:flex;align-items:flex-end;gap:10px;height:240px;border-bottom:3px solid var(--ink);padding:0 6px}
+.bld{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;height:100%;border:0;background:none;padding:0}
+.bld .b{width:100%;background:repeating-linear-gradient(0deg,var(--ink) 0 2px,transparent 2px 18px),repeating-linear-gradient(90deg,#fff 0 10px,#DCE3EE 10px 12px);background-color:#fff;border:2px solid var(--ink);border-bottom:0;border-radius:4px 4px 0 0;transition:height .8s cubic-bezier(.2,.7,.2,1),background-color .3s;height:0}
+.bld.on .b{background-color:var(--y2);border-color:var(--ink)}
+.bld .v{font-weight:760;font-size:15px;margin-bottom:6px;white-space:nowrap}
+.bld.on .v{color:var(--ink);background:var(--y);padding:2px 8px;border-radius:6px}
+.blabels{display:flex;gap:10px;padding:8px 6px 0}
+.blabels span{flex:1;text-align:center;font-size:13px;color:var(--muted);line-height:1.2}
+.rows{display:grid;gap:8px}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 12px;border-radius:10px;background:#fff;border:1.5px solid var(--line);font-size:15px}
+.r b{text-align:right;white-space:nowrap}
+.r.tot{border-color:var(--ink);background:var(--ink);color:#fff;font-size:17px}
+/* split donut */
+.donut{width:min(100%,380px);aspect-ratio:1;margin:auto;position:relative}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut circle{transition:stroke-dasharray .8s cubic-bezier(.2,.7,.2,1),stroke-dashoffset .8s cubic-bezier(.2,.7,.2,1)}
+.donut .mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.donut .mid b{display:block;font-size:clamp(34px,4vw,52px);font-weight:820;font-stretch:115%}
+.scroll{overflow-x:auto;max-width:100%}
+.seg{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;padding:10px 0;border-bottom:1.5px solid var(--line);font-size:16px}
+.seg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;background:var(--c)}
+.seg b{white-space:nowrap}
+.toggle{display:inline-flex;border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;margin-bottom:18px}
+.toggle button{min-height:44px;padding:0 16px;border:0;background:#fff;cursor:pointer;font-weight:620}
+.toggle button.on{background:var(--ink);color:#fff}
+/* model */
+.chart{position:relative;height:330px;display:flex;align-items:flex-end;gap:clamp(10px,2vw,26px);padding:0 0 0 54px;border-bottom:2px solid var(--ink)}
+.chart .yax{position:absolute;left:0;top:0;bottom:0;width:50px}
+.chart .yax span{position:absolute;right:6px;font-size:12px;color:var(--muted);transform:translateY(50%)}
+.chart .gl{position:absolute;left:54px;right:0;border-top:1px dashed rgba(19,41,75,.15)}
+.col{flex:1;display:flex;flex-direction:column-reverse;height:100%;position:relative;cursor:default}
+.col .sg{transition:height .7s cubic-bezier(.2,.7,.2,1);border-top:2px solid var(--paper)}
+.col .sg:last-child{border-radius:6px 6px 0 0}
+.col .tot{position:absolute;left:50%;transform:translateX(-50%);font-weight:760;font-size:14px;white-space:nowrap;transition:bottom .7s cubic-bezier(.2,.7,.2,1)}
+.col .cost{position:absolute;left:-6%;right:-6%;border-top:3px dotted var(--r);transition:bottom .7s}
+.xl{display:flex;gap:clamp(10px,2vw,26px);padding:8px 0 0 54px}
+.xl span{flex:1;text-align:center;font-size:14px;font-weight:620}
+.tip{position:absolute;z-index:5;background:var(--ink);color:#fff;font-size:13px;padding:8px 10px;border-radius:8px;pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .15s}
+table.t{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}
+table.t th,table.t td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.t th:first-child,table.t td:first-child{text-align:left;white-space:normal}
+table.t thead th{font-size:13px;color:var(--muted);font-weight:600}
+/* compare */
+.mx{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;background:#fff;border:1.5px solid var(--ink);border-radius:14px;overflow:hidden}
+.mx th,.mx td{padding:12px 12px;border-bottom:1px solid var(--line);text-align:center}
+.mx th:first-child,.mx td:first-child{text-align:left}
+.mx thead th{background:var(--paper2);font-size:14px}
+.mx thead th.us{background:var(--ink);color:#fff}
+.mx td.us{background:rgba(242,183,5,.12)}
+.mx tr:last-child td{border-bottom:0}
+.mk{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.on .mk{transform:scale(1)}
+.mk.y{background:var(--g);color:#fff}.mk.n{background:#E6E8E2;color:#8A93A0}.mk.p{background:var(--y2);color:var(--ink);border:1.5px solid var(--y)}
+/* carousel */
+.car{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin}
+.car figure{flex:0 0 min(78%,720px);scroll-snap-align:start;margin:0}
+.car figcaption{margin-top:10px;font-size:15px;color:var(--ink2)}
+.car figcaption b{color:var(--ink)}
+/* roadmap */
+.road{position:relative;margin-top:30px;padding-top:30px}
+.road .line{position:absolute;left:0;right:0;top:44px;height:4px;background:var(--line);border-radius:2px}
+.road .line i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--y);border-radius:2px;transition:width 2.2s cubic-bezier(.3,.6,.3,1) .3s}
+.on .road .line i{width:100%}
+.ms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative}
+.m{padding-top:34px;position:relative}
+.m::before{content:"";position:absolute;top:6px;left:0;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--ink);transition:background .3s}
+.on .m::before{background:var(--y)}
+.m b{display:block;font-size:14px;color:var(--muted);font-weight:600}
+.m h3{font-size:22px;margin:4px 0 8px}
+.m p{margin:0;font-size:16px;color:var(--ink2)}
+/* government */
+.gov{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gv{padding:18px;border-radius:14px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.05)}
+.gv h3{color:var(--y)}
+.gv p{margin:0;color:#D5DCE8;font-size:15.5px}
+/* ask */
+.funds{display:grid;gap:10px}
+.fund{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}
+.fund .bar{height:26px;background:var(--paper2);border-radius:6px;overflow:hidden}
+.fund .bar i{display:block;height:100%;background:var(--ink);width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.fund:nth-child(2) .bar i{background:var(--y)}.fund:nth-child(3) .bar i{background:var(--g)}.fund:nth-child(4) .bar i{background:var(--blue)}.fund:nth-child(5) .bar i{background:var(--orange)}
+.fund b{white-space:nowrap;text-align:right;min-width:96px}
+.raise{display:flex;align-items:center;gap:10px;margin:8px 0 18px;flex-wrap:wrap}
+.raise input{font:inherit;font-size:26px;font-weight:760;width:220px;padding:6px 12px;border:1.5px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
+/* close */
+.house-draw path,.house-draw line,.house-draw rect,.house-draw polyline{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 2.6s cubic-bezier(.4,.1,.2,1)}
+.on .house-draw path,.on .house-draw line,.on .house-draw rect,.on .house-draw polyline{stroke-dashoffset:0}
+.house-draw .yl{stroke:var(--y)}
+.logo{display:flex;align-items:center;gap:18px}
+.logo svg{width:76px;height:76px}
+.logo b{font-size:clamp(48px,6vw,84px);font-weight:820;font-stretch:110%;letter-spacing:-.035em}
+@media (max-width:900px){
+ .grid2,.grid2.rev{grid-template-columns:minmax(0,1fr)}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ms{grid-template-columns:minmax(0,1fr)}.road .line{display:none}
+ #title{display:none}
+ .slide{padding-bottom:64px}
+ .wrap{height:auto;min-height:100%}
+ #s-hero .stage3d{height:52vh}
+}
+@media (max-width:600px){
+ .facts,.gov{grid-template-columns:minmax(0,1fr)}.fact:nth-child(2n){padding-left:0;border-left:0}
+ .cards{grid-template-columns:minmax(0,1fr)}.flip{height:170px}
+ .vault{grid-template-columns:minmax(0,1fr)}
+ .fund{grid-template-columns:minmax(0,1fr) auto}.fund .bar{grid-column:1/-1;grid-row:2}
+ .mx{font-size:13px}.mx th,.mx td{padding:8px 6px}
+ #nav .brand span{display:none}
+ .chart{height:260px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<main id="deck">
+
+<!-- 1 HERO -->
+<section class="slide" id="s-hero" data-title="SiteTrust">
+ <div class="wrap"><div class="grid2">
+  <div>
+   <div class="chapter rv"><i></i>SiteTrust, investor presentation</div>
+   <h1 class="rv d1">Pay only for work that is proven.</h1>
+   <p class="lead rv d2">SiteTrust holds building money in escrow and releases it stage by stage, only when an independent inspector signs that the work is done. Every message, quote, receipt and payment lands on one record.</p>
+   <div class="rv d3" style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn y" id="passBtn">Pass the next stage</button>
+    <button class="btn ghost" data-go="1">See the problem</button>
+   </div>
+   <div class="stages rv d4" id="stageChips"></div>
+   <p class="note rv d5">A GH¢700,000 sample house, five stages. Drag the model to turn it.</p>
+  </div>
+  <div class="stage3d rv d2">
+   <canvas id="hero3d" aria-label="3D house building stage by stage while escrow pays out"></canvas>
+   <div class="hint">Drag to turn</div>
+   <div class="fallback" id="fallback"></div>
+   <div class="hud">
+    <div class="meter"><span>Held in escrow</span><b id="mHeld">GH¢700,000</b></div>
+    <div class="meter g"><span>Paid to the builder</span><b id="mPaid">GH¢0</b></div>
+    <div class="meter"><span>Stage</span><b id="mStage">Footings</b></div>
+   </div>
+  </div>
+ </div></div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="slide" id="s-problem" data-title="The problem">
+ <div class="wrap">
+  <div class="chapter rv"><i></i>The problem</div>
+  <h2 class="rv d1">Building in Ghana runs on promises nobody can check.</h2>
+  <div class="facts">
+   <div class="fact rv d1"><div class="big" data-count="10.4" data-pre="GH¢" data-suf="bn" data-dec="1">GH¢0bn</div><p>of contractor claims thrown out in the 2026 arrears audit: duplicate certificates, inflated invoices, work never done.</p><div class="src">Source: Modern Ghana</div></div>
+   <div class="fact rv d2"><div class="big" data-count="2" data-suf=" collapses">0</div><p>in Accra between March and June 2026. Three people died at Accra New Town. At Adenta, stop-work orders had been ignored.</p><div class="src">Sources: Graphic Online, Citi Newsroom</div></div>
+   <div class="fact rv d3"><div class="big">All-time low</div><p>is how the President described confidence in land governance, because the same plot is sold more than once.</p><div class="src">Source: Information Services Department</div></div>
+   <div class="fact rv d4"><div class="big" style="font-size:clamp(30px,3.4vw,50px);line-height:1.08">WhatsApp, a transfer, a PDF</div><p>is how most builds are run today. Each proves one thing. None proves that the work was done before the money moved.</p><div class="src">What SiteTrust replaces</div></div>
+  </div>
+  <div><span class="stamp">Nobody checks before the money moves</span></div>
+ </div>
+</section>
+
+<!-- 3 OPPORTUNITY -->
+<section class="slide dark" id="s-market" data-title="The opportunity">
+ <div class="wrap"><div class="grid2">
+  <div>
+   <div class="chapter rv"><i></i>The opportunity</div>
+   <div class="bigfig rv d1" data-count="7.8" data-pre="US$" data-suf="bn" data-dec="1">US$0bn</div>
+   <p class="lead rv d2" style="margin-top:10px">sent home by Ghanaians abroad in 2025, up from about US$4.6bn in 2024, and now more than foreign direct investment. Much of it pays for building, sent on trust to a relative or a foreman.</p>
+   <div class="bigfig rv d3" style="font-size:clamp(40px,5vw,72px);color:#fff" data-count="1.8" data-suf=" million" data-dec="1">0</div>
+   <p class="lead rv d4" style="margin-top:6px">homes short. Every one of them is a build that needs checked people, staged payments and a record.</p>
+   <p class="note rv d5">Sources: Bank of Ghana Governor, reported by Graphic Online, April 2026; Minister for Works and Housing, reported by Citi Newsroom, January 2026.</p>
+  </div>
+  <div class="mapfig rv d2"><svg id="mapSvg" viewBox="0 0 800 500" aria-label="Money flowing from Ghanaians abroad into building in Ghana"></svg></div>
+ </div></div>
+</section>
+
+<!-- 4 ONE RECORD -->
+<section class="slide" id="s-record" data-title="One record">
+ <div class="wrap"><div class="grid2">
+  <div>
+   <div class="chapter rv"><i></i>The product</div>
+   <h2 class="rv d1">One record for the whole build.</h2>
+   <p class="lead rv d2">From checking a builder to the last payment, every step writes to the same record. Click a step to see the real screen.</p>
+   <div class="orbit rv d3" id="orbit"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="#13294B" stroke-width=".35" stroke-dasharray="1 1.2"/><circle id="orbDot" r="1.3" fill="#F2B705"/></svg>
+    <div class="core"><div><svg viewBox="0 0 32 32"><path d="M8 22.5L16 9l8 13.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.5 22.5h9" stroke="#F2B705" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="9" r="2" fill="#F2B705"/></svg>The build record</div></div>
+   </div>
+  </div>
+  <div class="rv d2">
+   <div class="screen"><div class="bar"><i></i><i></i><i></i></div><img id="recImg" src="img/case_open.jpg" alt="SiteTrust screen"></div>
+   <div class="cap" id="recCap"></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- 5 MONEY -->
+<section class="slide" id="s-money" data-title="How money moves">
+ <div class="wrap"><div class="grid2 rev">
+  <div class="flow rv d1" id="flow">
+   <div class="vault">
+    <div class="box"><span>Owner funded stage 3</span><b>GH¢160,000</b></div>
+    <div class="box" style="border-color:var(--y);background:var(--y2)"><span>Held in escrow</span><b id="fHeld">GH¢160,000</b></div>
+    <div class="box" style="border-color:var(--g)"><span>Builder received</span><b id="fPaid" style="color:var(--g)">GH¢0</b></div>
+   </div>
+   <div class="steps">
+    <div class="step ok" id="st1"><small>Step 1</small><b>Proof sent</b><br><small>Cube test certificate attached</small></div>
+    <div class="step" id="st2"><small>Step 2</small><b>Inspector signs</b><br><small id="st2s">Readings, location and PIN</small></div>
+    <div class="step" id="st3"><small>Step 3</small><b>Owner releases</b><br><small>Press and hold, once only</small></div>
+   </div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+    <button class="btn" id="signBtn">Inspector signs IR-15</button>
+    <button class="btn hold" id="holdBtn" disabled><i></i><span>Press and hold to release</span></button>
+    <label style="display:flex;gap:8px;align-items:center;font-size:15px;cursor:pointer"><input type="checkbox" id="dispute" style="width:20px;height:20px;accent-color:#B3261E"> Dispute GH¢24,000</label>
+    <button class="btn ghost" id="resetFlow">Reset</button>
+   </div>
+   <div class="split" id="split"><div style="background:var(--g)" id="spB"><span>Builder</span><b></b></div><div style="background:#7C8798" id="spR"><span>Retention</span><b></b></div><div style="background:var(--ink2)" id="spA"><span>Advance</span><b></b></div><div style="background:var(--r)" id="spD"><span>Frozen</span><b></b></div><div style="background:var(--y);color:var(--ink)" id="spF"><span>SiteTrust</span><b></b></div></div>
+   <div class="legendrow"><span style="--c:var(--g)">To the builder</span><span style="--c:#7C8798">5% retention, held 6 months</span><span style="--c:var(--ink2)">Advance recovered</span><span style="--c:var(--r)">Frozen in dispute</span><span style="--c:var(--y)" id="feeLeg">SiteTrust fee</span></div>
+  </div>
+  <div>
+   <div class="chapter rv"><i></i>How money moves</div>
+   <h2 class="rv d1">Money moves when the work does.</h2>
+   <p class="lead rv d2">The owner funds a stage. It waits in escrow. It moves only after an independent inspector signs, and only once. A dispute freezes only the share in question, so one argument never stops the site.</p>
+   <p class="lead rv d3">SiteTrust earns a small fee every time money is released. Try it.</p>
+   <p class="note rv d4">Sample stage from the prototype. Escrow is simulated until a licensed bank partner is signed.</p>
+  </div>
+ </div></div>
+</section>
+
+<!-- 6 REVENUE ENGINE -->
+<section class="slide" id="s-revenue" data-title="How SiteTrust earns">
+ <div class="wrap">
+  <div class="chapter rv"><i></i>How SiteTrust earns</div>
+  <h2 class="rv d1">Nine ways to earn. Checking stays cheap, building pays.</h2>
+  <div class="chips rv d2" id="payF" role="group" aria-label="Filter by who pays"></div>
+  <div class="cards rv d3" id="cards"></div>
+  <p class="note">Click a card to turn it over. All prices are sample starting points, in Ghana cedis, to be tested in the pilot.</p>
+ </div>
+</section>
+
+<!-- 7 PRICE EXPLORER -->
+<section class="slide" id="s-price" data-title="One project, priced">
+ <div class="wrap"><div class="grid2">
+  <div>
+   <div class="chapter rv"><i></i>One project, priced</div>
+   <h2 class="rv d1">What SiteTrust earns from one build.</h2>
+   <p class="lead rv d2">Pick a project. The fee falls as projects get bigger, so large clients stay. Jobs found on SiteTrust but paid outside escrow pay a fixed levy instead.</p>
+   <div class="ctl rv d3"><label for="feeR">Escrow fee on small projects</label><output id="feeO">3.0%</output><input type="range" id="feeR" min="1" max="6" step=".5" value="3"></div>
+   <div class="rows rv d4" id="priceRows"></div>
+  </div>
+  <div class="rv d2">
+   <div class="sky" id="sky"></div>
+   <div class="blabels" id="skyL"></div>
+   <p class="note">Bars show the fixed levy for each project type, for jobs paid outside escrow. Click a building to price it.</p>
+  </div>
+ </div></div>
+</section>
+
+<!-- 8 SPLIT -->
+<section class="slide" id="s-split" data-title="Who shares the fee">
+ <div class="wrap"><div class="grid2">
+  <div>
+   <div class="chapter rv"><i></i>Who shares the fee</div>
+   <h2 class="rv d1">Everyone at the table earns from the same fee.</h2>
+   <p class="lead rv d2">Two ways to reward investors. Equity is standard. A revenue share pays investors and government partners a fixed slice of every release.</p>
+   <div class="rv d3" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><div class="toggle" role="group" aria-label="Model"><button class="on" data-m="share">Revenue share</button><button data-m="equity">Equity</button></div><button class="chip" id="jPreset" style="margin-bottom:18px">Try 5%: 3 to investors, 1 to government</button></div>
+   <div id="shareCtl" class="rv d3">
+    <div class="ctl"><label for="invR">Investor pool, points of the fee</label><output id="invO"></output><input type="range" id="invR" min="0" max="3" step=".25" value="1.5"></div>
+    <div class="ctl"><label for="govR">Government partners, points of the fee</label><output id="govO"></output><input type="range" id="govR" min="0" max="1.5" step=".25" value=".5"></div>
+   </div>
+   <p class="note rv d4" id="splitNote">Any government share is paid to the institution under a signed partnership agreement, never to individuals. Both revenue shares need a lawyer to structure.</p>
+  </div>
+  <div class="rv d2">
+   <div class="donut"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.915" fill="none" stroke="#E6E8E2" stroke-width="6"/><circle id="dc1" cx="21" cy="21" r="15.915" fill="none" stroke="#13294B" stroke-width="6" stroke-dasharray="0 100"/><circle id="dc2" cx="21" cy="21" r="15.915" fill="none" stroke="#F2B705" stroke-width="6" stroke-dasharray="0 100"/><circle id="dc3" cx="21" cy="21" r="15.915" fill="none" stroke="#1E7A57" stroke-width="6" stroke-dasharray="0 100"/></svg><div class="mid"><div><b id="dFee">3%</b><span class="src">fee on each release</span></div></div></div>
+   <div id="segs" style="margin-top:18px"></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- 9 MODEL -->
+<section class="slide" id="s-model" data-title="Five-year model">
+ <div class="wrap"><div class="grid2">
+  <div>
+   <div class="chapter rv"><i></i>Five-year model</div>
+   <h2 class="rv d1" id="modelH">Revenue grows with every build released.</h2>
+   <div class="rv d2">
+    <div class="ctl"><label for="pR">Projects in year 1</label><output id="pO"></output><input type="range" id="pR" min="40" max="500" step="10" value="120"></div>
+    <div class="ctl"><label for="grR">Growth each year</label><output id="grO"></output><input type="range" id="grR" min="1.3" max="3" step=".1" value="2"></div>
+    <div class="ctl"><label for="avR">Average build value</label><output id="avO"></output><input type="range" id="avR" min="300000" max="3000000" step="50000" value="900000"></div>
+    <div class="ctl"><label for="esR">Share of builds paid through escrow</label><output id="esO"></output><input type="range" id="esR" min="30" max="90" step="5" value="60"></div>
+    <div class="ctl"><label for="prR">Certified professionals in year 1</label><output id="prO"></output><input type="range" id="prR" min="100" max="2000" step="50" value="300"></div>
+   </div>
+   <p class="note">Sample model, not a forecast. The fee and splits come from the two slides before. Costs are a sample: GH¢4M in year 1, rising 50% a year.</p>
+  </div>
+  <div class="rv d2" style="position:relative">
+   <div class="chart" id="chart"></div>
+   <div class="xl" id="xl"></div>
+   <div class="legendrow" id="mLeg"></div>
+   <div class="scroll"><table class="t" id="mTab"></table></div>
+   <div class="tip" id="tip"></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- 10 WHY WE WIN -->
+<section class="slide" id="s-win" data-title="Why SiteTrust wins">
+ <div class="wrap">
+  <div class="chapter rv"><i></i>Why SiteTrust wins</div>
+  <h2 class="rv d1">Others hold one piece. SiteTrust holds the decision.</h2>
+  <div class="scroll rv d2"><table class="mx" id="mx"></table></div>
+  <p class="note">Partly means the tool covers it only by hand, or without proof. The moat grows with use: every checked professional, inspection and release makes the record harder to copy.</p>
+ </div>
+</section>
+
+<!-- 11 BUILT -->
+<section class="slide" id="s-built" data-title="Already built">
+ <div class="wrap">
+  <div class="chapter rv"><i></i>Already built</div>
+  <h2 class="rv d1">This is not a plan. The prototype works today.</h2>
+  <p class="lead rv d2">Every screen below is the working SiteTrust prototype with sample data. <a href="app/" target="_blank" rel="noopener">Open the prototype</a> and try any of it.</p>
+  <div class="car rv d3" id="car"></div>
+  <div style="display:flex;gap:8px"><button class="btn ghost" id="carPrev" aria-label="Previous screen">Previous</button><button class="btn ghost" id="carNext" aria-label="Next screen">Next</button></div>
+ </div>
+</section>
+
+<!-- 12 ROADMAP -->
+<section class="slide" id="s-road" data-title="Pilot and roadmap">
+ <div class="wrap">
+  <div class="chapter rv"><i></i>Pilot and roadmap</div>
+  <h2 class="rv d1">Start small in Accra, then follow the diaspora money.</h2>
+  <div class="road"><div class="line"><i></i></div>
+   <div class="ms" id="ms"></div>
+  </div>
+  <p class="note">Plan, subject to funding and partner agreements.</p>
+ </div>
+</section>
+
+<!-- 13 GOVERNMENT -->
+<section class="slide dark" id="s-gov" data-title="Why government joins">
+ <div class="wrap"><div class="grid2">
+  <div>
+   <div class="chapter rv"><i></i>Why government joins</div>
+   <h2 class="rv d1">Agencies get safer buildings, cleaner land and a share of the fee.</h2>
+   <p class="lead rv d2">This makes partnerships easier and adds trust for investors. A separate presentation for agencies and districts will follow.</p>
+  </div>
+  <div class="gov">
+   <div class="gv rv d1"><h3>Fewer collapses</h3><p>No stage is paid until an independent inspector signs. Stop-work flags show on the record the same day.</p></div>
+   <div class="gv rv d2"><h3>Land that is sold once</h3><p>Plots are mapped with pillars and papers checked before money moves. The Lands desk is a pilot concept.</p></div>
+   <div class="gv rv d3"><h3>Data they never had</h3><p>Where building is happening, by whom, at what cost, and which permits are missing.</p></div>
+   <div class="gv rv d4"><h3>Revenue for the institution</h3><p>A small agreed share of the fee, paid to the agency under a signed agreement, for verification and data services.</p></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- 14 ASK -->
+<section class="slide" id="s-ask" data-title="The ask">
+ <div class="wrap"><div class="grid2">
+  <div>
+   <div class="chapter rv"><i></i>The ask</div>
+   <h2 class="rv d1">Fund the pilot. Own the record of how Ghana builds.</h2>
+   <p class="lead rv d2">Eighteen months to prove that owners pay for checked work, that good builders choose SiteTrust, and that the fee covers the cost of checking.</p>
+   <div class="raise rv d3"><label for="raiseI" style="font-weight:620">Raising, US$</label><input id="raiseI" inputmode="numeric" value="250,000" aria-label="Amount raising in US dollars"></div>
+   <p class="note rv d4">Sample amount. Type your own figure and the split updates.</p>
+  </div>
+  <div class="rv d2">
+   <h3>Use of funds</h3>
+   <div class="funds" id="funds"></div>
+   <div class="rows" style="margin-top:20px" id="buys"></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- 15 CLOSE -->
+<section class="slide dark" id="s-close" data-title="Close">
+ <div class="wrap"><div class="grid2">
+  <div>
+   <div class="logo rv"><svg viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="8" fill="#fff"/><path d="M8 22.5L16 9l8 13.5" fill="none" stroke="#13294B" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.5 22.5h9" stroke="#F2B705" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="9" r="2" fill="#F2B705"/></svg><b>SiteTrust</b></div>
+   <h2 class="rv d1" style="margin-top:22px">Build with people you can check.</h2>
+   <p class="lead rv d2">The record that makes a promise checkable. For owners at home and abroad, for good builders, for inspectors, and for Ghana.</p>
+   <div class="rv d3" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn y" href="app/" target="_blank" rel="noopener" style="text-decoration:none">Open the prototype</a><button class="btn ghost" data-go="0">Back to the start</button></div>
+   <p class="note rv d4">Prototype, November 2026. Sample data. Escrow, registries and the Lands desk are simulated.</p>
+  </div>
+  <svg class="house-draw rv d1" viewBox="0 0 520 420" aria-hidden="true">
+   <line x1="20" y1="380" x2="500" y2="380"/>
+   <rect x="110" y="200" width="300" height="180"/>
+   <polyline points="90,210 260,90 430,210"/>
+   <rect x="230" y="290" width="60" height="90"/>
+   <rect x="140" y="240" width="60" height="50"/><rect x="320" y="240" width="60" height="50"/>
+   <line class="yl" x1="20" y1="396" x2="500" y2="396"/>
+   <path class="yl" d="M60 380 v-30 M460 380 v-30"/>
+   <path class="yl" d="M260 60 v20"/>
+  </svg>
+ </div></div>
+</section>
+</main>
+
+<button id="peek" aria-label="Show slide controls"><span id="peekT"></span></button>
+<nav id="nav" aria-label="Slides">
+ <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#13294B"/><path d="M8 22.5L16 9l8 13.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.5 22.5h9" stroke="#F2B705" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="9" r="2" fill="#F2B705"/></svg><span>SiteTrust</span></div>
+ <div id="dots"></div>
+ <div id="title"></div>
+ <div class="arrows"><button id="prev" aria-label="Previous slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" aria-label="Next slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</nav>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const gh = (n) => 'GH¢' + Math.round(n).toLocaleString('en-GB');
+const ghc = (n) => n >= 1e6 ? 'GH¢' + (n / 1e6).toFixed(n >= 1e8 ? 0 : 1) + 'M' : n >= 1e3 ? 'GH¢' + Math.round(n / 1e3) + 'k' : gh(n);
+const S = { fee: 3, inv: 1.5, gov: .5, model: 'share' };
+window.ST = S;
+
+/* ---------- deck navigation ---------- */
+const deck = $('#deck'), slides = $$('.slide');
+const dots = $('#dots');
+dots.innerHTML = slides.map((s, i) => `<button aria-label="Slide ${i + 1}: ${s.dataset.title}" data-i="${i}"></button>`).join('');
+let cur = 0;
+const go = (i) => { i = Math.max(0, Math.min(slides.length - 1, i)); deck.scrollTo({ left: i * deck.clientWidth }); };
+$('#prev').onclick = () => go(cur - 1); $('#next').onclick = () => go(cur + 1);
+dots.onclick = (e) => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); };
+$$('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go));
+document.addEventListener('keydown', (e) => {
+  if (e.target.matches('input,textarea')) return;
+  if (['ArrowRight', 'PageDown'].includes(e.key) || (e.key === ' ' && !e.target.closest('button'))) { e.preventDefault(); go(cur + 1); }
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  if (e.key === 'Home') go(0); if (e.key === 'End') go(slides.length - 1);
+});
+const enter = {};
+const io = new IntersectionObserver((es) => es.forEach(en => {
+  if (en.isIntersecting && en.intersectionRatio > .55) {
+    const i = slides.indexOf(en.target); cur = i;
+    slides.forEach((s, j) => s.classList.toggle('on', j === i));
+    $$('#dots button').forEach((d, j) => { d.classList.toggle('on', j === i); d.classList.toggle('done', j < i); });
+    $('#title').textContent = `${i + 1} of ${slides.length}  ${en.target.dataset.title}`;
+    $('#prog').style.width = ((i + 1) / slides.length * 100) + '%';
+    if (enter[en.target.id]) enter[en.target.id]();
+    document.dispatchEvent(new CustomEvent('slide', { detail: en.target.id }));
+  }
+}), { root: deck, threshold: [.55, .9] });
+slides.forEach(s => io.observe(s));
+addEventListener('resize', () => go(cur));
+/* auto-hiding controls: show near the bottom edge, on keyboard focus or after a tap */
+{
+  const nav = $('#nav'), peek = $('#peek'); let ht;
+  const show = (ms) => { nav.classList.remove('hid'); peek.classList.remove('on'); clearTimeout(ht); if (ms) ht = setTimeout(hide, ms); };
+  const hide = () => { if (nav.matches(':hover') || nav.contains(document.activeElement)) return; nav.classList.add('hid'); peek.classList.add('on'); };
+  addEventListener('mousemove', (e) => { if (e.clientY > innerHeight - 110) show(); else if (!nav.classList.contains('hid')) { clearTimeout(ht); ht = setTimeout(hide, 700); } });
+  document.addEventListener('mouseleave', () => { clearTimeout(ht); ht = setTimeout(hide, 300); });
+  addEventListener('touchstart', (e) => { if (!nav.contains(e.target)) show(2600); }, { passive: true });
+  nav.addEventListener('focusin', () => show()); nav.addEventListener('focusout', () => { ht = setTimeout(hide, 1500); });
+  peek.onclick = () => show(3000);
+  document.addEventListener('slide', () => { $('#peekT').innerHTML = `<b>${cur + 1}</b> of ${slides.length}`; });
+  setTimeout(hide, 2500);
+}
+
+/* ---------- counters ---------- */
+function count(el) {
+  const to = +el.dataset.count, dec = +(el.dataset.dec || 0), pre = el.dataset.pre || '', suf = el.dataset.suf || '';
+  const t0 = performance.now(), d = 1400;
+  const f = (t) => { const p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 3); el.textContent = pre + (to * e).toFixed(dec) + suf; if (p < 1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+}
+['s-problem', 's-market'].forEach(id => enter[id] = () => $$('#' + id + ' [data-count]').forEach(count));
+
+/* ---------- hero stage chips (3D lives in the module below) ---------- */
+const STAGES = [['Footings', 120000], ['Walls', 140000], ['Slab', 160000], ['Roof', 150000], ['Finishes', 130000]];
+window.HERO = { STAGES, gh };
+$('#stageChips').innerHTML = STAGES.map((s, i) => `<span id="sc${i}">${s[0]}</span>`).join('');
+
+/* ---------- opportunity map ---------- */
+{
+  const svg = $('#mapSvg');
+  const hubs = [['United States', 120, 170], ['Canada', 150, 80], ['United Kingdom', 395, 95], ['Europe', 470, 130], ['Middle East', 640, 190]];
+  const acc = [430, 330];
+  let h = `<defs><radialGradient id="glow"><stop offset="0" stop-color="#F2B705" stop-opacity=".55"/><stop offset="1" stop-color="#F2B705" stop-opacity="0"/></radialGradient></defs>`;
+  for (let x = 20; x < 800; x += 22) for (let y = 30; y < 470; y += 22) { const n = Math.sin(x * .013) * Math.cos(y * .02) + Math.sin((x + y) * .007); if (n > .35) h += `<circle cx="${x}" cy="${y}" r="1.6" fill="rgba(255,255,255,.18)"/>`; }
+  hubs.forEach(([n, x, y], i) => {
+    const mx = (x + acc[0]) / 2, my = Math.min(y, acc[1]) - 110;
+    const d = `M${x} ${y} Q${mx} ${my} ${acc[0]} ${acc[1]}`;
+    h += `<path id="arc${i}" d="${d}" fill="none" stroke="rgba(242,183,5,.5)" stroke-width="1.6" stroke-dasharray="4 6"/>`;
+    for (let k = 0; k < 3; k++) h += `<circle r="4" fill="#F2B705"><animateMotion dur="${3 + i * .4}s" begin="${k * 1.1 + i * .3}s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".4 0 .6 1"><mpath href="#arc${i}"/></animateMotion></circle>`;
+    h += `<circle cx="${x}" cy="${y}" r="6" fill="#fff"/><text x="${x}" y="${y - 14}" fill="#fff" font-size="15" font-weight="600" text-anchor="middle" font-family="Archivo">${n}</text>`;
+  });
+  h += `<circle cx="${acc[0]}" cy="${acc[1]}" r="60" fill="url(#glow)"><animate attributeName="r" values="40;70;40" dur="3s" repeatCount="indefinite"/></circle>`;
+  h += `<g transform="translate(${acc[0] - 26} ${acc[1] - 30})"><path d="M2 26 L26 6 L50 26" fill="none" stroke="#F2B705" stroke-width="3" stroke-linejoin="round"/><rect x="8" y="24" width="36" height="26" fill="#13294B" stroke="#fff" stroke-width="2.5"/><rect x="21" y="34" width="10" height="16" fill="#F2B705"/></g>`;
+  h += `<text x="${acc[0]}" y="${acc[1] + 50}" fill="#fff" font-size="17" font-weight="700" text-anchor="middle" font-family="Archivo">Building in Ghana</text>`;
+  svg.innerHTML = h;
+}
+
+/* ---------- one record orbit ---------- */
+{
+  const R = [
+    ['Checked professionals', 'pros', 'Every licence checked with the body that issued it, before anyone is listed.'],
+    ['Itemised quotes', 'qread', 'Every line added up. A photographed quote is read into lines, with questions before it can be sent.'],
+    ['Contract, signed', 'contract', 'The chosen quote becomes the contract. Both sides sign on screen.'],
+    ['Land, mapped', 'land', 'Plots on OpenStreetMap with pillars, sides, bearings and which papers are checked.'],
+    ['Site chat and voice', 'chat', 'WhatsApp messages and Twi voice notes land on the record, written out and translated.'],
+    ['Receipts matched', 'spend', 'Receipts read and matched. Duplicate SP-213 caught and kept out of the total.'],
+    ['Stage case file', 'case_open', 'Everything that decides a payment on one screen, with a 3D model and live pins.'],
+    ['Inspector signs', 'sign', 'Readings, location and a PIN signature. Only then can money move.'],
+    ['Ask the record', 'ask', 'Why is my money held? The answer comes from the owner’s own records, linked.'],
+  ];
+  const o = $('#orbit');
+  R.forEach((r, i) => { const a = -Math.PI / 2 + i / R.length * Math.PI * 2; const b = document.createElement('button'); b.className = 'node'; b.textContent = r[0]; b.style.left = (50 + 38 * Math.cos(a)) + '%'; b.style.top = (50 + 38 * Math.sin(a)) + '%'; b.dataset.i = i; o.appendChild(b); });
+  let ri = 6, auto = true, timer;
+  const show = (i) => { ri = i; $$('.node', o).forEach((n, j) => n.classList.toggle('on', j === i)); const img = $('#recImg'); img.style.opacity = .2; setTimeout(() => { img.src = 'img/' + R[i][1] + '.jpg'; img.alt = R[i][0]; img.style.opacity = 1; }, 160); $('#recCap').innerHTML = `<b>${R[i][0]}</b>${R[i][2]}`; };
+  $('#recImg').style.transition = 'opacity .25s';
+  o.addEventListener('click', (e) => { const b = e.target.closest('.node'); if (b) { auto = false; show(+b.dataset.i); } });
+  const dot = $('#orbDot'); let t0 = performance.now();
+  const spin = (t) => { const a = (t - t0) / 3000; dot.setAttribute('cx', 50 + 38 * Math.cos(a)); dot.setAttribute('cy', 50 + 38 * Math.sin(a)); requestAnimationFrame(spin); };
+  requestAnimationFrame(spin);
+  enter['s-record'] = () => { clearInterval(timer); show(ri); timer = setInterval(() => { if (auto && cur === slides.indexOf($('#s-record'))) show((ri + 1) % R.length); }, 3600); };
+  show(6);
+}
+
+/* ---------- money flow ---------- */
+{
+  const G = 160000, RET = .05, ADV = 21000, DIS = 24000;
+  let signed = false, released = false;
+  const fee = () => S.fee / 100 * G;
+  const setSplit = (on) => {
+    const d = $('#dispute').checked ? DIS : 0;
+    const parts = on ? { B: G - G * RET - ADV - d, R: G * RET, A: ADV, D: d, F: fee() } : { B: 0, R: 0, A: 0, D: 0, F: 0 };
+    const tot = G + fee();
+    for (const k in parts) { const el = $('#sp' + k), pc = parts[k] / tot * 100; el.style.flexBasis = pc + '%'; el.classList.toggle('sm', pc < 9); $('b', el).textContent = ghc(parts[k]); }
+    $('#feeLeg').textContent = `SiteTrust fee, ${S.fee}% (${gh(fee())})`;
+  };
+  const coins = () => {
+    const f = $('#flow'), a = $('.vault .box:nth-child(2)', f).getBoundingClientRect(), b = $('.vault .box:nth-child(3)', f).getBoundingClientRect(), r = f.getBoundingClientRect();
+    for (let i = 0; i < 9; i++) {
+      const c = document.createElement('div'); c.className = 'coin'; f.appendChild(c);
+      const x0 = a.left - r.left + a.width / 2, y0 = a.top - r.top + a.height / 2, x1 = b.left - r.left + b.width / 2, y1 = b.top - r.top + b.height / 2;
+      c.animate([{ transform: `translate(${x0}px,${y0}px) scale(.4)`, opacity: 0 }, { transform: `translate(${(x0 + x1) / 2}px,${y0 - 70}px) scale(1)`, opacity: 1, offset: .5 }, { transform: `translate(${x1}px,${y1}px) scale(.6)`, opacity: 0 }], { duration: 900, delay: i * 90, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' }).onfinish = () => c.remove();
+    }
+  };
+  const tick = (el, from, to) => { const t0 = performance.now(); const f = (t) => { const p = Math.min(1, (t - t0) / 1000); el.textContent = gh(from + (to - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+  $('#signBtn').onclick = () => { if (signed) return; signed = true; $('#st2').classList.add('ok'); $('#st2s').textContent = 'Signed by Esi Mensah, QS'; $('#signBtn').disabled = true; $('#holdBtn').disabled = false; };
+  const hb = $('#holdBtn'); let ht, hs;
+  const start = (e) => { if (hb.disabled || released) return; e.preventDefault(); hs = performance.now(); const f = (t) => { const p = Math.min(1, (t - hs) / 1100); $('i', hb).style.width = p * 100 + '%'; if (p >= 1) return done(); ht = requestAnimationFrame(f); }; ht = requestAnimationFrame(f); };
+  const stop = () => { cancelAnimationFrame(ht); if (!released) $('i', hb).style.width = 0; };
+  const done = () => {
+    released = true; hb.disabled = true; hb.classList.add('done'); $('span', hb).textContent = 'Released, once'; $('#st3').classList.add('ok');
+    const d = $('#dispute').checked ? DIS : 0; const paid = G - G * RET - ADV - d;
+    coins(); tick($('#fPaid'), 0, paid); tick($('#fHeld'), G, G * RET + d); setSplit(true);
+  };
+  hb.addEventListener('pointerdown', start); ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => hb.addEventListener(ev, stop));
+  hb.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) start(e); }); hb.addEventListener('keyup', stop);
+  $('#dispute').onchange = () => { if (released) setSplit(true); };
+  const reset = () => { signed = released = false; $('#st2').classList.remove('ok'); $('#st3').classList.remove('ok'); $('#st2s').textContent = 'Readings, location and PIN'; $('#signBtn').disabled = false; hb.disabled = true; hb.classList.remove('done'); $('span', hb).textContent = 'Press and hold to release'; $('i', hb).style.width = 0; $('#fPaid').textContent = gh(0); $('#fHeld').textContent = gh(G); setSplit(false); };
+  $('#resetFlow').onclick = reset;
+  window.refreshFlow = () => setSplit(released);
+  reset();
+}
+
+/* ---------- revenue cards ---------- */
+const IC = {
+  lock: '<path d="M6 11h12v9H6z M9 11V8a3 3 0 0 1 6 0v3" />', badge: '<circle cx="12" cy="10" r="5"/><path d="M9 14l-1 6 4-2 4 2-1-6"/>', star: '<path d="M12 4l2.4 5 5.6.6-4.2 3.8 1.2 5.6L12 16.3 7 19l1.2-5.6L4 9.6 9.6 9z"/>',
+  ticket: '<path d="M4 8h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/>', check: '<path d="M5 12l4 4 10-10"/>', globe: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/>',
+  drone: '<circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><path d="M8 9l3 3h2l3-3M10 14h4v3h-4z"/>', map: '<path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z M9 4v14 M15 6v14"/>', chart: '<path d="M4 20V4 M4 20h16 M8 16v-5 M12 16V8 M16 16v-7"/>'
+};
+const REV = [
+  ['Escrow release fee', 'lock', 'From 3% small builds, falling to 1.25% on large ones', 'Owners', 'Charged each time a checked stage is released. The core of the business: SiteTrust earns when the build moves, and only when work is proven.'],
+  ['Professional certification', 'badge', 'GH¢600 a year', 'Professionals', 'Pays for identity, licence and company checks with the issuing bodies. No listing without it, so the directory stays clean.'],
+  ['Pro plans', 'star', 'GH¢150 to GH¢450 a month', 'Professionals', 'More exposure to ready clients, priority leads, faster payouts, a direct line to partner agencies for permits and checks.'],
+  ['Supplier certification', 'badge', 'GH¢1,200 a year + GH¢200 a month', 'Professionals', 'Certified suppliers are named on the materials map and in quotes. Buyers see who sells genuine cement, rods and cables.'],
+  ['Job levy', 'ticket', 'GH¢300 to GH¢20,000 per approved job', 'Professionals', 'For jobs won on SiteTrust but paid outside escrow. A fixed amount by project type, so no one has to reveal their margin.'],
+  ['Checks plan', 'check', '10 free checks, then GH¢50 a month', 'Owners', 'For people who only want to check a builder, a supplier or a plot. Ten free, then a small plan. Keeps the door open and the habit paid.'],
+  ['Owner Premium', 'globe', 'GH¢350 a month', 'Owners', 'For owners abroad: priority inspection booking, a monthly video walk-through, a named case officer and faster dispute handling.'],
+  ['Bookings', 'drone', '10 to 15% margin', 'Partners', 'Inspectors, drone operators, surveyors and land lawyers booked through SiteTrust. Paid from escrow, so they get paid on time.'],
+  ['Land checks and data', 'map', 'GH¢1,500 a land case; data from year 2', 'Partners', 'Land case checks and land escrow. Later, anonymised cost and progress data for banks, insurers and developers.'],
+];
+{
+  const pays = ['All', 'Owners', 'Professionals', 'Partners'];
+  $('#payF').innerHTML = pays.map((p, i) => `<button class="chip ${i ? '' : 'on'}" data-p="${p}">${p === 'All' ? 'Everyone' : 'Paid by ' + p.toLowerCase()}</button>`).join('');
+  $('#cards').innerHTML = REV.map((r, i) => `<button class="flip" data-w="${r[3]}" aria-label="${r[0]}, ${r[2]}. Turn over for details"><div class="in"><div class="fa"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#13294B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[r[1]]}</svg></div><h3>${r[0]}</h3><div class="price">${r[2]}</div><div class="who">Paid by ${r[3].toLowerCase()}</div></div><div class="ba"><b>${r[0]}</b><span style="margin-top:8px">${r[4]}</span></div></div></button>`).join('');
+  $('#cards').onclick = (e) => { const f = e.target.closest('.flip'); if (f) f.classList.toggle('f'); };
+  $('#payF').onclick = (e) => { const b = e.target.closest('.chip'); if (!b) return; $$('#payF .chip').forEach(c => c.classList.toggle('on', c === b)); $$('.flip').forEach(f => f.classList.toggle('dim', b.dataset.p !== 'All' && f.dataset.w !== b.dataset.p)); };
+  enter['s-revenue'] = () => { $$('.flip').forEach((f, i) => { setTimeout(() => f.classList.add('f'), 500 + i * 120); setTimeout(() => f.classList.remove('f'), 1300 + i * 120); }); };
+}
+
+/* ---------- price explorer ---------- */
+const PT = [['Repair or fit-out', 60000, 300], ['2-bedroom house', 450000, 1500], ['4-bedroom house', 900000, 3000], ['Multi-storey', 3000000, 8000], ['Commercial or estate', 12000000, 20000]];
+const tierRate = (v) => v <= 500000 ? S.fee : v <= 2000000 ? Math.max(1, S.fee * .75) : v <= 6000000 ? Math.max(1, S.fee * .55) : Math.max(.75, S.fee * .42);
+let pi = 2;
+function price() {
+  const [n, v, lev] = PT[pi]; const rate = tierRate(v); const fee = v * rate / 100; const book = Math.min(v * .015, 60000) * .12; const prem = v >= 450000 ? 350 * 10 : 0;
+  $('#priceRows').innerHTML = [['Build value', gh(v)], [`Escrow fee at ${rate.toFixed(2).replace(/\.?0+$/, '')}%`, gh(fee)], ['Bookings margin (inspectors, drone, survey)', gh(book)], ['Owner Premium, 10 months', prem ? gh(prem) : 'Not typical']].map(r => `<div class="r"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('') + `<div class="r tot"><span>SiteTrust earns through escrow</span><b>${gh(fee + book + prem)}</b></div><div class="r"><span>If paid outside escrow: fixed levy</span><b>${gh(lev)}</b></div>`;
+  $$('.bld').forEach((b, i) => b.classList.toggle('on', i === pi));
+}
+{
+  const mx = Math.max(...PT.map(p => p[2]));
+  $('#sky').innerHTML = PT.map((p, i) => `<button class="bld" data-i="${i}" aria-label="${p[0]}, levy ${gh(p[2])}"><span class="v">${gh(p[2])}</span><div class="b" data-h="${Math.max(10, Math.sqrt(p[2] / mx) * 100)}"></div></button>`).join('');
+  $('#skyL').innerHTML = PT.map(p => `<span>${p[0]}</span>`).join('');
+  $('#sky').onclick = (e) => { const b = e.target.closest('.bld'); if (b) { pi = +b.dataset.i; price(); } };
+  $('#feeR').oninput = (e) => { S.fee = +e.target.value; $('#feeO').textContent = S.fee.toFixed(1) + '%'; price(); split(); model(); window.refreshFlow(); };
+  enter['s-price'] = () => $$('.bld .b').forEach((b, i) => { b.style.height = 0; setTimeout(() => b.style.height = b.dataset.h + '%', 80 + i * 120); });
+  price();
+}
+
+/* ---------- split ---------- */
+function split() {
+  const f = S.fee, inv = S.model === 'share' ? Math.min(S.inv, f) : 0, gov = S.model === 'share' ? Math.min(S.gov, f - inv) : 0, op = f - inv - gov;
+  const P = [op, inv, gov].map(x => x / f * 100);
+  const C = ['#dc1', '#dc2', '#dc3']; let off = 0;
+  P.forEach((p, i) => { const c = $(C[i]); c.setAttribute('stroke-dasharray', `${p} ${100 - p}`); c.setAttribute('stroke-dashoffset', -off); off += p; });
+  $('#dFee').textContent = f.toFixed(1).replace('.0', '') + '%';
+  $('#invO').textContent = S.inv + ' of ' + f; $('#govO').textContent = S.gov + ' of ' + f;
+  const per = 1e6;
+  $('#segs').innerHTML = [['SiteTrust operations', op, '#13294B'], ['Investor pool', inv, '#F2B705'], ['Government partners', gov, '#1E7A57']].map(r => `<div class="seg" style="--c:${r[2]}"><span>${r[0]}: ${r[1].toFixed(2).replace(/\.?0+$/, '') || 0} ${r[1] === 1 ? 'point' : 'points'}</span><b>${gh(per * r[1] / 100)} per GH¢1M released</b></div>`).join('');
+  $('#shareCtl').style.display = S.model === 'share' ? '' : 'none';
+  $('#splitNote').textContent = S.model === 'share' ? 'Any government share is paid to the institution under a signed partnership agreement, never to individuals. Both revenue shares need a lawyer to structure.' : 'Investors buy shares in SiteTrust. All fee income stays in the company, and investors gain as the company grows. This is the usual route, and the simplest to set up.';
+}
+$$('.toggle button').forEach(b => b.onclick = () => { S.model = b.dataset.m; $$('.toggle button').forEach(x => x.classList.toggle('on', x === b)); split(); model(); });
+$('#invR').oninput = (e) => { S.inv = +e.target.value; split(); model(); };
+$('#jPreset').onclick = () => { S.model = 'share'; $$('.toggle button').forEach(x => x.classList.toggle('on', x.dataset.m === 'share')); const f = $('#feeR'); f.value = 5; f.dispatchEvent(new Event('input')); $('#invR').value = S.inv = 3; $('#govR').value = S.gov = 1; split(); model(); };
+$('#govR').oninput = (e) => { S.gov = +e.target.value; split(); model(); };
+split();
+
+/* ---------- 5-year model ---------- */
+const LINES = [['Escrow fees', '#13294B'], ['Professional plans and certification', '#F2B705'], ['Job levies', '#1E7A57'], ['Owner plans and checks', '#6B8CC7'], ['Bookings and land', '#C9622F']];
+$('#mLeg').innerHTML = LINES.map(l => `<span style="--c:${l[1]}">${l[0]}</span>`).join('') + `<span style="--c:#B3261E">Sample costs (dotted line)</span>`;
+function model() {
+  const P = +$('#pR').value, g = +$('#grR').value, av = +$('#avR').value, es = +$('#esR').value / 100, pr = +$('#prR').value;
+  $('#pO').textContent = P; $('#grO').textContent = '×' + g.toFixed(1); $('#avO').textContent = ghc(av); $('#esO').textContent = Math.round(es * 100) + '%'; $('#prO').textContent = pr.toLocaleString('en-GB');
+  const Y = [1, 2, 3, 4, 5].map((y) => {
+    const n = P * Math.pow(g, y - 1), pros = pr * Math.pow(Math.min(g, 1.9), y - 1);
+    const released = n * av * es * .75; const rate = tierRate(av) / 100;
+    const esc = released * rate, proRev = pros * (600 + 12 * 230) + pros * .15 * (1200 + 2400);
+    const lev = n * (1 - es) * .6 * (av >= 900000 ? 3000 : av >= 450000 ? 1500 : 800);
+    const own = n * es * .35 * 350 * 10 + n * 2.5 * 50 * 12;
+    const bk = n * Math.min(av * .015, 60000) * .12 + n * .5 * 1500;
+    const cost = 4e6 * Math.pow(1.5, y - 1);
+    const inv = S.model === 'share' ? released * Math.min(S.inv, S.fee) / 100 * (rate / (S.fee / 100)) : 0;
+    const gov = S.model === 'share' ? released * Math.min(S.gov, S.fee - Math.min(S.inv, S.fee)) / 100 * (rate / (S.fee / 100)) : 0;
+    return { y, n, seg: [esc, proRev, lev, own, bk], cost, inv, gov };
+  });
+  const mx = Math.max(...Y.map(d => Math.max(d.seg.reduce((a, b) => a + b), d.cost))) * 1.12;
+  const raw = mx / 4, e10 = Math.pow(10, Math.floor(Math.log10(raw))); const tk = [1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].map(m => m * e10).find(v => v >= raw);
+  const ch = $('#chart');
+  if (!ch.dataset.built) {
+    ch.innerHTML = `<div class="yax"></div>` + [0, 1, 2, 3, 4].map(() => `<div class="gl"></div>`).join('') + Y.map((d, i) => `<div class="col" data-i="${i}">${LINES.map(() => '<div class="sg" style="height:0"></div>').join('')}<span class="tot"></span><span class="cost"></span></div>`).join('');
+    ch.dataset.built = 1;
+    $('#xl').innerHTML = Y.map(d => `<span>Year ${d.y}</span>`).join('');
+  }
+  const top = tk * 4;
+  $$('.gl', ch).forEach((l, i) => l.style.bottom = (i / 4 * 100) + '%');
+  $('.yax', ch).innerHTML = [0, 1, 2, 3, 4].map(i => `<span style="bottom:${i / 4 * 100}%">${ghc(tk * i)}</span>`).join('');
+  $$('.col', ch).forEach((c, i) => {
+    const d = Y[i], tot = d.seg.reduce((a, b) => a + b);
+    $$('.sg', c).forEach((s, k) => { s.style.height = (d.seg[k] / top * 100) + '%'; s.style.background = LINES[k][1]; });
+    const t = $('.tot', c); t.textContent = ghc(tot); t.style.bottom = `calc(${tot / top * 100}% + 6px)`;
+    $('.cost', c).style.bottom = (d.cost / top * 100) + '%';
+    c.onmousemove = (e) => { const tip = $('#tip'), r = ch.parentElement.getBoundingClientRect(); tip.innerHTML = `<b>Year ${d.y}</b>, ${Math.round(d.n).toLocaleString('en-GB')} projects<br>` + LINES.map((l, k) => `${l[0]}: ${ghc(d.seg[k])}`).join('<br>') + `<br>Sample costs: ${ghc(d.cost)}`; tip.style.left = Math.min(e.clientX - r.left + 14, r.width - 260) + 'px'; tip.style.top = (e.clientY - r.top - 40) + 'px'; tip.style.opacity = 1; };
+    c.onmouseleave = () => $('#tip').style.opacity = 0;
+  });
+  const t5 = Y[4].seg.reduce((a, b) => a + b);
+  $('#modelH').textContent = `${ghc(t5)} revenue in year 5 on these settings.`;
+  $('#mTab').innerHTML = `<thead><tr><th>Year</th>${Y.map(d => `<th>${d.y}</th>`).join('')}</tr></thead><tbody>` +
+    `<tr><td>Revenue</td>${Y.map(d => `<td>${ghc(d.seg.reduce((a, b) => a + b))}</td>`).join('')}</tr>` +
+    `<tr><td>After sample costs</td>${Y.map(d => { const v = d.seg.reduce((a, b) => a + b) - d.cost - d.inv - d.gov; return `<td style="color:${v < 0 ? 'var(--r)' : 'var(--g)'}">${v < 0 ? '−' : ''}${ghc(Math.abs(v))}</td>`; }).join('')}</tr>` +
+    (S.model === 'share' ? `<tr><td>Investor pool</td>${Y.map(d => `<td>${ghc(d.inv)}</td>`).join('')}</tr><tr><td>Government partners</td>${Y.map(d => `<td>${ghc(d.gov)}</td>`).join('')}</tr>` : '') + `</tbody>`;
+}
+['pR', 'grR', 'avR', 'esR', 'prR'].forEach(id => $('#' + id).oninput = model);
+model();
+enter['s-model'] = () => { $$('#chart .sg').forEach(s => { const h = s.style.height; s.style.height = 0; requestAnimationFrame(() => requestAnimationFrame(() => s.style.height = h)); }); };
+
+/* ---------- compare matrix ---------- */
+{
+  const cols = ['WhatsApp and a bank transfer', 'Classified listings', 'Project software', 'SiteTrust'];
+  const rows = [['Professionals checked with the issuing body', 'n', 'p', 'n', 'y'], ['Itemised quote that becomes the contract', 'n', 'n', 'p', 'y'], ['Money held until the stage is proven', 'n', 'n', 'n', 'y'], ['Independent inspector signs before payment', 'n', 'n', 'p', 'y'], ['Site messages and voice notes on the record', 'p', 'n', 'p', 'y'], ['Land mapped and papers checked', 'n', 'p', 'n', 'y'], ['One record to hand a buyer, bank or court', 'n', 'n', 'p', 'y']];
+  const M = { y: ['y', '✓', 'Yes'], n: ['n', '–', 'No'], p: ['p', '~', 'Partly'] };
+  $('#mx').innerHTML = `<thead><tr><th></th>${cols.map((c, i) => `<th class="${i === 3 ? 'us' : ''}">${c}</th>`).join('')}</tr></thead><tbody>` + rows.map((r, ri) => `<tr><td>${r[0]}</td>${r.slice(1).map((v, i) => `<td class="${i === 3 ? 'us' : ''}"><span class="mk ${M[v][0]}" style="transition-delay:${.3 + ri * .12 + i * .05}s" aria-label="${M[v][2]}">${M[v][1]}</span></td>`).join('')}</tr>`).join('') + '</tbody>';
+}
+
+/* ---------- carousel ---------- */
+{
+  const C = [['case_open', 'Stage case file', 'GH¢160,000 held for beams and slab, the next actor named, the 3D model with pins.'], ['released', 'Released once', 'GH¢131,000 to the builder after retention and advance recovery. A second release is blocked.'], ['partial', 'Part in dispute', 'GH¢24,000 frozen, GH¢107,000 still paid. The site keeps moving.'], ['qread', 'A quote read from a photo', 'Two questions must be answered before the quote can be sent.'], ['logreview', 'A spoken log becomes a table', 'Forty bags, six masons. A question before it saves.'], ['owner_charts', 'Owner dashboard', 'Money against checked work, month by month.'], ['vendor_ov', 'Contractor dashboard', 'Money in, money waiting and win rate.'], ['admin_exc', 'Operations', 'Every exception, who must act, and how long it has waited.'], ['verify', 'Verification', 'Identity, licence and company, checked with the issuing bodies.'], ['record', 'The build record', 'Everything, downloaded at handover.']];
+  $('#car').innerHTML = C.map(c => `<figure><div class="screen"><div class="bar"><i></i><i></i><i></i></div><img src="img/${c[0]}.jpg" alt="${c[1]}" loading="lazy"></div><figcaption><b>${c[1]}.</b> ${c[2]}</figcaption></figure>`).join('');
+  const car = $('#car'); const w = () => $('figure', car).getBoundingClientRect().width + 18;
+  $('#carPrev').onclick = () => car.scrollBy({ left: -w(), behavior: 'smooth' }); $('#carNext').onclick = () => car.scrollBy({ left: w(), behavior: 'smooth' });
+}
+
+/* ---------- roadmap ---------- */
+$('#ms').innerHTML = [['First quarter 2027', 'Pilot in Accra', '5 to 10 owners in Kasoa and Accra, their contractors and independent verifiers.'], ['Second quarter 2027', 'Escrow partner live', 'A licensed bank holds the money. Fees start on real releases.'], ['Third quarter 2027', 'Diaspora launch', 'Owners in the US and UK onboard through community groups and churches.'], ['2028', 'Districts and agencies', 'Data and verification partnerships with assemblies and regulators.'], ['2029', 'Kumasi and Takoradi', 'Second and third cities, suppliers on the materials map.']]
+  .map((m, i) => `<div class="m rv d${i + 1}"><b>${m[0]}</b><h3>${m[1]}</h3><p>${m[2]}</p></div>`).join('');
+
+/* ---------- ask ---------- */
+{
+  const F = [['Product and engineering', 35], ['Pilot operations and verifiers', 20], ['Escrow licensing and legal', 15], ['Diaspora growth', 20], ['Reserve', 10]];
+  const draw = () => {
+    const v = +($('#raiseI').value.replace(/[^\d]/g, '')) || 0;
+    $('#funds').innerHTML = F.map(f => `<div class="fund"><span>${f[0]}</span><div class="bar"><i data-w="${f[1]}"></i></div><b>US$${Math.round(v * f[1] / 100).toLocaleString('en-GB')}</b></div>`).join('');
+    requestAnimationFrame(() => requestAnimationFrame(() => $$('#funds i').forEach(i => i.style.width = i.dataset.w * 2.6 + '%')));
+    $('#buys').innerHTML = [['Pilot owners and builds', '5 to 10'], ['Checked professionals listed', '300+'], ['Months of runway', '18'], ['Escrow partner signed', 'Yes']].map(r => `<div class="r"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
+  };
+  $('#raiseI').addEventListener('input', draw);
+  $('#raiseI').addEventListener('blur', () => { const v = +($('#raiseI').value.replace(/[^\d]/g, '')) || 0; $('#raiseI').value = v.toLocaleString('en-GB'); });
+  enter['s-ask'] = draw; draw();
+}
+}
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const cv = document.getElementById('hero3d');
+try {
+  const { STAGES, gh } = window.HERO;
+  const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+  R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  const sc = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(34, 1, .1, 200); cam.position.set(24, 17, 28);
+  const ctl = new OrbitControls(cam, cv); ctl.enableDamping = true; ctl.enablePan = false; ctl.minDistance = 18; ctl.maxDistance = 50; ctl.maxPolarAngle = 1.35; ctl.target.set(0, 2, 0); ctl.autoRotate = true; ctl.autoRotateSpeed = .6;
+  cv.addEventListener('pointerdown', () => { ctl.autoRotate = false; cv.style.cursor = 'grabbing'; });
+  cv.addEventListener('pointerup', () => { cv.style.cursor = 'grab'; setTimeout(() => ctl.autoRotate = true, 4000); });
+  sc.add(new THREE.HemisphereLight(0xffffff, 0xdfe3d8, 1.6));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(10, 18, 8); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16 }); sc.add(sun);
+  const INK = 0x13294B, Y = 0xF2B705;
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(26, 64), new THREE.MeshStandardMaterial({ color: 0xE6E2D4, roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; sc.add(ground);
+  const grid = new THREE.GridHelper(40, 40, 0xC9CFC4, 0xD9DDD2); grid.position.y = .01; sc.add(grid);
+  const edge = (mesh, col = INK) => { const l = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry), new THREE.LineBasicMaterial({ color: col })); mesh.add(l); return mesh; };
+  const box = (w, h, d, col, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color: col, roughness: .85 })); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; return edge(m); };
+  // plot boundary and pillars
+  const pts = [[-8, -6], [8, -6], [8, 6], [-8, 6], [-8, -6]].map(p => new THREE.Vector3(p[0], .03, p[1]));
+  sc.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color: INK, dashSize: .5, gapSize: .3 })).computeLineDistances());
+  [[-8, -6], [8, -6], [8, 6], [-8, 6]].forEach(p => { const pl = box(.35, .7, .35, 0xffffff, p[0], .35, p[1]); const cap = box(.4, .14, .4, Y, 0, .4, 0); pl.add(cap); sc.add(pl); });
+  // house parts per stage
+  const W = 0xF7F6F1, groups = [];
+  const g0 = new THREE.Group(); g0.add(box(10.4, .5, 7.4, 0xBFC3BA, 0, .25, 0)); groups.push(g0);
+  const g1 = new THREE.Group(); [[0, -3.5, 10, .3], [0, 3.5, 10, .3]].forEach(a => g1.add(box(a[2], 3, a[3], W, a[0], 2, a[1]))); [[-5, 0], [5, 0]].forEach(a => g1.add(box(.3, 3, 7.3, W, a[0], 2, a[1]))); groups.push(g1);
+  const g2 = new THREE.Group(); g2.add(box(10.8, .35, 7.8, 0xD9D8D0, 0, 3.67, 0)); [[0, -3.5, 10, .3], [0, 3.5, 10, .3]].forEach(a => g2.add(box(a[2], 2.6, a[3], W, a[0], 5.15, a[1]))); [[-5, 0], [5, 0]].forEach(a => g2.add(box(.3, 2.6, 7.3, W, a[0], 5.15, a[1]))); groups.push(g2);
+  const g3 = new THREE.Group(); const roof = new THREE.Mesh(new THREE.ConeGeometry(7.6, 2.6, 4, 1), new THREE.MeshStandardMaterial({ color: 0x2C4266, roughness: .7 })); roof.rotation.y = Math.PI / 4; roof.scale.set(1, 1, .74); roof.position.y = 7.75; roof.castShadow = true; edge(roof, 0x0b1a33); g3.add(roof); groups.push(g3);
+  const g4 = new THREE.Group(); const glass = 0x9FB7D6;
+  [[-2.8, 2], [2.8, 2], [-2.8, 5.1], [2.8, 5.1], [0, 5.1]].forEach(a => g4.add(box(1.5, 1.2, .1, glass, a[0], a[1], 3.68))); g4.add(box(1.4, 2.2, .1, Y, 0, 1.6, 3.68)); [[-5.18, 2], [-5.18, 5.1]].forEach(a => { const w = box(.1, 1.2, 1.5, glass, a[0], a[1], 0); g4.add(w); }); groups.push(g4);
+  groups.forEach(g => { g.visible = false; sc.add(g); });
+  // escrow vault and builder marker
+  const vault = box(2, 1.6, 1.6, INK, -12, .8, 6); const door = box(.1, 1, 1, Y, 1.02, 0, 0); vault.add(door); sc.add(vault);
+  const bm = box(1.4, .2, 1.4, 0x1E7A57, 12, .1, -6); sc.add(bm);
+  const coinG = new THREE.CylinderGeometry(.32, .32, .1, 24), coinM = new THREE.MeshStandardMaterial({ color: Y, metalness: .3, roughness: .4 });
+  const coins = [];
+  const label = (txt, x, y, z) => { const c = document.createElement('canvas'); c.width = 512; c.height = 128; const t = c.getContext('2d'); t.font = '600 54px Archivo, sans-serif'; t.fillStyle = '#13294B'; t.textAlign = 'center'; t.fillText(txt, 256, 80); const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false })); s.scale.set(4, 1, 1); s.position.set(x, y, z); sc.add(s); };
+  label('Escrow', -12, 2.5, 6); label('Builder', 12, 1.3, -6);
+  let stage = -1, held = STAGES.reduce((a, s) => a + s[1], 0), paid = 0, auto = true, anim = [];
+  const set = () => {
+    document.getElementById('mHeld').textContent = gh(held); document.getElementById('mPaid').textContent = gh(paid);
+    document.getElementById('mStage').textContent = stage < 0 ? 'Funded' : stage >= STAGES.length - 1 ? 'Handed over' : STAGES[stage + 1][0];
+    STAGES.forEach((s, i) => { const e = document.getElementById('sc' + i); e.className = i <= stage ? 'done' : i === stage + 1 ? 'now' : ''; });
+  };
+  const pass = () => {
+    if (stage >= STAGES.length - 1) { stage = -1; held = STAGES.reduce((a, s) => a + s[1], 0); paid = 0; groups.forEach(g => g.visible = false); set(); return; }
+    stage++; const g = groups[stage]; g.visible = true; g.position.y = -3; g.scale.set(1, .01, 1);
+    anim.push({ t0: performance.now(), d: 900, f: (p) => { g.position.y = -3 * (1 - p); g.scale.y = .01 + .99 * p; } });
+    const amt = STAGES[stage][1];
+    for (let i = 0; i < 8; i++) { const c = new THREE.Mesh(coinG, coinM); c.castShadow = true; sc.add(c); coins.push({ m: c, t0: performance.now() + 700 + i * 90 }); }
+    setTimeout(() => { held -= amt; paid += amt * .95; set(); }, 1300);
+    set();
+  };
+  document.getElementById('passBtn').onclick = () => { auto = false; pass(); };
+  let last = 0;
+  const size = () => { const r = cv.getBoundingClientRect(); if (!r.width) return; R.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); };
+  new ResizeObserver(size).observe(cv); size();
+  let visible = true; document.addEventListener('slide', (e) => { visible = e.detail === 's-hero'; if (visible) last = performance.now(); });
+  const loop = (t) => {
+    requestAnimationFrame(loop); if (!visible) return;
+    if (auto && t - last > 2600) { last = t; pass(); }
+    anim = anim.filter(a => { const p = Math.min(1, (t - a.t0) / a.d); a.f(1 - Math.pow(1 - p, 3)); return p < 1; });
+    for (let i = coins.length - 1; i >= 0; i--) { const c = coins[i], p = (t - c.t0) / 1000; if (p < 0) { c.m.visible = false; continue; } c.m.visible = true; if (p >= 1) { sc.remove(c.m); coins.splice(i, 1); continue; } c.m.position.set(-12 + 24 * p, 1.6 + Math.sin(p * Math.PI) * 6, 6 - 12 * p); c.m.rotation.x = p * 12; }
+    door.rotation.y = coins.length ? -1.1 : 0;
+    ctl.update(); R.render(sc, cam);
+  };
+  set(); requestAnimationFrame(loop);
+} catch (err) {
+  const fb = document.getElementById('fallback'); fb.style.display = 'grid'; fb.innerHTML = '<p class="note">The 3D view could not start on this device. Use the buttons to step through the stages.</p>';
+  console.error(err);
+}
+</script>
+</body></html>

@@ -1,0 +1,662 @@
+1
+00:00:00,700 --> 00:00:05,449
+In March, a building under construction
+collapsed in Accra New Town.
+
+2
+00:00:05,449 --> 00:00:06,956
+Three people died.
+
+3
+00:00:07,056 --> 00:00:13,075
+In June, another went down at Adenta. The
+developers had ignored stop-work orders.
+
+4
+00:00:13,425 --> 00:00:16,658
+When the state audited what it owed
+contractors,
+
+5
+00:00:16,658 --> 00:00:20,410
+it threw out ten point four billion cedis of
+claims.
+
+6
+00:00:20,510 --> 00:00:26,017
+Duplicate certificates. Inflated invoices.
+Work that was never done.
+
+7
+00:00:26,367 --> 00:00:29,123
+And on land, the President's own words:
+
+8
+00:00:29,123 --> 00:00:34,957
+confidence is at an all-time low, because
+the same plot is sold more than once.
+
+9
+00:00:36,700 --> 00:00:41,805
+Every one of these is the same problem. A
+promise that nobody can check.
+
+10
+00:00:42,355 --> 00:00:44,103
+This is SiteTrust.
+
+11
+00:00:44,553 --> 00:00:50,071
+Build in Ghana with people you can check,
+and pay only for work that is proven.
+
+12
+00:00:50,321 --> 00:00:55,119
+One record for the whole build. From the
+plot, to the last payment.
+
+13
+00:00:56,867 --> 00:01:01,384
+Today, a build in Ghana is held together by
+a WhatsApp group,
+
+14
+00:01:01,384 --> 00:01:03,560
+a bank transfer and a PDF.
+
+15
+00:01:03,660 --> 00:01:07,760
+Each one proves one thing. None of them
+proves the decision.
+
+16
+00:01:07,860 --> 00:01:13,876
+SiteTrust ties them together. Who did what.
+What it cost. And why the money moved.
+
+17
+00:01:13,976 --> 00:01:18,050
+Twelve things it does today, that none of
+those tools can.
+
+18
+00:01:23,100 --> 00:01:28,562
+It is eleven at night in London. Ama Asante
+has a plot in Kasoa, a budget,
+
+19
+00:01:28,562 --> 00:01:33,609
+and no way to check a builder from five
+thousand kilometres away.
+
+20
+00:01:33,709 --> 00:01:38,614
+She opens SiteTrust and sees only
+professionals who have passed checks.
+
+21
+00:01:38,714 --> 00:01:42,411
+Every licence is checked with the body that
+issued it.
+
+22
+00:01:42,411 --> 00:01:45,833
+Contractors against their Ministry
+classification.
+
+23
+00:01:45,833 --> 00:01:48,777
+Electricians against the Energy Commission.
+
+24
+00:01:48,777 --> 00:01:52,176
+Architects against their registration
+council.
+
+25
+00:01:52,276 --> 00:01:57,693
+She filters by trade, town and experience,
+and puts three side by side.
+
+26
+00:01:59,133 --> 00:02:03,758
+Ama stays private. No professional can
+browse her, or call her.
+
+27
+00:02:03,858 --> 00:02:08,910
+Until she chooses to post a request. A card
+that says what she needs.
+
+28
+00:02:08,910 --> 00:02:12,234
+An electrician. A plumber. A drone survey.
+
+29
+00:02:12,334 --> 00:02:16,024
+Professionals in those trades see it, and
+send a quote.
+
+30
+00:02:17,467 --> 00:02:21,251
+And a SiteTrust quote is not one number in a
+chat.
+
+31
+00:02:21,352 --> 00:02:22,575
+It is every line.
+
+32
+00:02:22,575 --> 00:02:27,717
+Quantity, unit and rate, with contingency
+and tax, added up for you.
+
+33
+00:02:27,817 --> 00:02:31,357
+An electrician can photograph a handwritten
+quote.
+
+34
+00:02:31,357 --> 00:02:36,313
+SiteTrust reads it into lines, and asks
+about anything it cannot read,
+
+35
+00:02:36,313 --> 00:02:38,616
+before the quote can be sent.
+
+36
+00:02:38,716 --> 00:02:45,580
+Ama opens it line by line, and can take it
+away as a spreadsheet, a PDF or an image.
+
+37
+00:02:45,680 --> 00:02:48,881
+When she hires, the quote becomes the
+contract.
+
+38
+00:02:48,881 --> 00:02:54,512
+Both sides sign on screen, and the advance
+goes into escrow, not into a pocket.
+
+39
+00:02:59,567 --> 00:03:02,478
+A plot is a place, not a promise.
+
+40
+00:03:02,578 --> 00:03:05,473
+SiteTrust maps each plot on OpenStreetMap.
+
+41
+00:03:05,473 --> 00:03:08,023
+The pillars, the side lengths and the
+
+42
+00:03:08,023 --> 00:03:11,375
+bearings, and which papers have been
+checked.
+
+43
+00:03:11,475 --> 00:03:14,288
+Sellers are certified before they can list,
+
+44
+00:03:14,288 --> 00:03:17,352
+and the money for the land waits in escrow.
+
+45
+00:03:17,452 --> 00:03:22,976
+Papers are pre-checked, then reviewed on a
+desk designed for Lands officers.
+
+46
+00:03:22,976 --> 00:03:25,770
+Today that desk is a pilot concept.
+
+47
+00:03:25,870 --> 00:03:29,628
+If something is wrong, the officer sends a
+requisition.
+
+48
+00:03:29,628 --> 00:03:33,569
+A specific correction, back to the owner,
+with advice.
+
+49
+00:03:38,633 --> 00:03:45,402
+Six in the evening in Kasoa. Kwesi, the site
+lead, sends a voice note in Twi.
+
+50
+00:03:45,502 --> 00:03:50,067
+SiteTrust keeps it, writes it out, and
+translates it for Ama.
+
+51
+00:03:50,167 --> 00:03:53,371
+Messages from WhatsApp land in the same
+thread.
+
+52
+00:03:53,371 --> 00:03:57,028
+Hold any message, and it becomes part of the
+plan.
+
+53
+00:03:58,467 --> 00:04:02,329
+His daily log works the same way. He just
+talks.
+
+54
+00:04:02,429 --> 00:04:07,535
+Forty bags today. Six masons. Columns four
+to seven cast.
+
+55
+00:04:07,785 --> 00:04:09,978
+SiteTrust turns it into a table.
+
+56
+00:04:09,978 --> 00:04:15,369
+If he forgets to say what the masons are
+paid, it asks him before it saves.
+
+57
+00:04:15,469 --> 00:04:20,337
+The contract sets how often each person
+reports. Daily for the builder.
+
+58
+00:04:20,337 --> 00:04:22,302
+Weekly for the architect.
+
+59
+00:04:22,402 --> 00:04:26,492
+Miss an agreed day, and it shows in red on
+Ama's screen.
+
+60
+00:04:26,492 --> 00:04:30,103
+A quiet site is noticed in a day, not a
+month.
+
+61
+00:04:31,667 --> 00:04:35,168
+Every receipt is read and matched to the
+spend.
+
+62
+00:04:35,268 --> 00:04:41,030
+This one, SP-213, carries the same receipt
+number as one already filed.
+
+63
+00:04:41,030 --> 00:04:45,339
+SiteTrust flags it, and keeps it out of the
+total.
+
+64
+00:04:45,439 --> 00:04:46,602
+Without that check,
+
+65
+00:04:46,602 --> 00:04:51,445
+five thousand eight hundred and eighty cedis
+would have been counted twice.
+
+66
+00:04:51,795 --> 00:04:55,207
+When the builder corrects it, nothing is
+overwritten.
+
+67
+00:04:55,207 --> 00:04:59,578
+The earlier version stays, with the reason,
+for everyone to see.
+
+68
+00:04:59,678 --> 00:05:03,811
+And once a month, a licensed drone operator
+flies the plot.
+
+69
+00:05:03,811 --> 00:05:07,074
+Ama sees her house from above, from London.
+
+70
+00:05:12,133 --> 00:05:16,266
+This is the heart of SiteTrust. The stage
+case file.
+
+71
+00:05:16,616 --> 00:05:23,032
+Stage three. Beams and slab. One hundred and
+sixty thousand cedis, held in escrow.
+
+72
+00:05:23,132 --> 00:05:26,831
+Everything that decides this payment is on
+one screen.
+
+73
+00:05:26,831 --> 00:05:30,506
+The checks, the evidence, and who has to act
+next.
+
+74
+00:05:30,606 --> 00:05:35,336
+Ama can turn the house in 3D. Each pin shows
+the state of the stage:
+
+75
+00:05:35,336 --> 00:05:40,733
+checks passed, whether the inspector has
+been on site, and the money held.
+
+76
+00:05:42,200 --> 00:05:47,262
+The inspector has asked for one thing: the
+seven-day concrete cube test.
+
+77
+00:05:47,362 --> 00:05:51,453
+On his phone, the builder sees it at the top
+of his Today list.
+
+78
+00:05:51,453 --> 00:05:55,534
+He attaches the lab certificate, and the
+inspector is told.
+
+79
+00:05:57,000 --> 00:06:02,657
+Friday. Esi Mensah, an independent quantity
+surveyor, walks onto the slab.
+
+80
+00:06:02,757 --> 00:06:06,755
+She records six thickness readings and the
+cement count.
+
+81
+00:06:06,755 --> 00:06:09,789
+SiteTrust confirms she was on the plot.
+
+82
+00:06:09,889 --> 00:06:11,269
+She passes each check.
+
+83
+00:06:11,269 --> 00:06:15,972
+Or fails it, and it goes straight back to
+the builder with what to fix.
+
+84
+00:06:16,072 --> 00:06:22,264
+When every check has passed, she signs with
+her PIN. Only then does the stage pass.
+
+85
+00:06:23,900 --> 00:06:28,196
+Ama gets a notice that opens this exact
+record.
+
+86
+00:06:28,296 --> 00:06:32,519
+One hundred and sixty thousand. Less five
+percent retention.
+
+87
+00:06:32,519 --> 00:06:36,851
+Less twenty-one thousand to recover the
+builder's advance.
+
+88
+00:06:36,951 --> 00:06:41,553
+One hundred and thirty-one thousand cedis,
+ready to release.
+
+89
+00:06:41,903 --> 00:06:44,885
+She presses and holds. The builder is paid.
+
+90
+00:06:44,885 --> 00:06:50,266
+The ledger writes every line at once, and a
+stage can never be paid twice.
+
+91
+00:06:54,467 --> 00:06:58,046
+And if Ama is not happy with part of the
+work?
+
+92
+00:06:58,296 --> 00:07:02,925
+She disputes twenty-four thousand. Only that
+share is frozen.
+
+93
+00:07:03,025 --> 00:07:06,792
+One hundred and seven thousand still goes to
+the builder,
+
+94
+00:07:06,792 --> 00:07:09,620
+so one argument does not stop the site.
+
+95
+00:07:09,720 --> 00:07:15,629
+A second verifier is booked. Then mediation.
+Then the legal route in the contract.
+
+96
+00:07:20,667 --> 00:07:23,614
+SiteTrust is smart where it matters.
+
+97
+00:07:23,714 --> 00:07:26,001
+Ama asks, why is my money held?
+
+98
+00:07:26,001 --> 00:07:31,343
+The answer comes from her own records, with
+each record one tap away.
+
+99
+00:07:31,443 --> 00:07:37,008
+Every morning, SiteTrust tells her what it
+noticed. Stage three is six days late.
+
+100
+00:07:37,008 --> 00:07:40,763
+Cement is on track. A duplicate receipt was
+caught.
+
+101
+00:07:40,863 --> 00:07:44,792
+Every inspection, receipt, log and land case
+has a number.
+
+102
+00:07:44,792 --> 00:07:47,413
+Type it, and you are on the record.
+
+103
+00:07:47,513 --> 00:07:51,628
+Her dashboard shows money against checked
+work, month by month,
+
+104
+00:07:51,628 --> 00:07:54,621
+and where every cedi of the contract sits.
+
+105
+00:07:54,721 --> 00:07:58,493
+The same work as a list, a board, or a
+timeline.
+
+106
+00:08:03,533 --> 00:08:06,824
+Why would a good builder accept checks this
+strict?
+
+107
+00:08:07,174 --> 00:08:09,543
+Because SiteTrust pays them faster.
+
+108
+00:08:09,543 --> 00:08:15,477
+The money is in escrow before they start,
+and it is released the day a stage passes.
+
+109
+00:08:15,577 --> 00:08:18,677
+They are matched to clients who are ready to
+build,
+
+110
+00:08:18,677 --> 00:08:20,987
+with a profile that proves their work.
+
+111
+00:08:20,987 --> 00:08:25,249
+Their dashboard shows money in, money
+waiting, and their win rate.
+
+112
+00:08:26,433 --> 00:08:30,341
+Behind it all, SiteTrust operations sees
+every exception.
+
+113
+00:08:30,341 --> 00:08:34,567
+What is blocked, who must act, and how long
+it has waited.
+
+114
+00:08:34,667 --> 00:08:39,519
+A passed stage that is not released in five
+working days is flagged,
+
+115
+00:08:39,519 --> 00:08:41,624
+and the owner is reminded.
+
+116
+00:08:41,724 --> 00:08:47,380
+No professional is listed until their
+identity, licence and company are checked.
+
+117
+00:08:47,380 --> 00:08:52,012
+Bad actors do not get in, and a lapsed
+licence takes them out.
+
+118
+00:08:52,112 --> 00:08:57,451
+Clients are private by default, and every
+action is written to an audit log,
+
+119
+00:08:57,451 --> 00:08:59,317
+with a name and a time.
+
+120
+00:08:59,417 --> 00:09:02,440
+At handover, Ama downloads the whole build.
+
+121
+00:09:02,440 --> 00:09:06,095
+Contracts, logs, receipts, inspections and
+payments.
+
+122
+00:09:06,095 --> 00:09:09,016
+Ready for a buyer, a bank, or a court.
+
+123
+00:09:14,067 --> 00:09:17,170
+SiteTrust earns when the build moves.
+
+124
+00:09:17,269 --> 00:09:19,770
+The pilot will test three ways to earn:
+
+125
+00:09:19,770 --> 00:09:24,966
+a setup fee for each project, a small share
+of the money released through escrow,
+
+126
+00:09:24,966 --> 00:09:27,525
+and subscriptions for professionals.
+
+127
+00:09:27,625 --> 00:09:31,942
+Browsing verified professionals and the land
+map stays free.
+
+128
+00:09:32,042 --> 00:09:35,641
+Everything you have seen works in the
+prototype today.
+
+129
+00:09:35,641 --> 00:09:40,706
+The escrow bank, the Lands Commission desk
+and the registries are simulated.
+
+130
+00:09:40,706 --> 00:09:43,756
+They are the partners the pilot will sign.
+
+131
+00:09:43,856 --> 00:09:47,506
+The pilot: five to ten owners, their
+contractors,
+
+132
+00:09:47,506 --> 00:09:51,630
+independent verifiers and a licensed escrow
+partner.
+
+133
+00:09:56,767 --> 00:10:01,080
+For owners abroad: you build without flying
+home to check.
+
+134
+00:10:01,330 --> 00:10:05,600
+For good builders: you are paid on time, for
+work you can prove.
+
+135
+00:10:05,850 --> 00:10:09,979
+For inspectors: your signature finally
+decides something.
+
+136
+00:10:10,229 --> 00:10:13,851
+For land: one plot, one sale, one record.
+
+137
+00:10:14,101 --> 00:10:18,049
+For Ghana: fewer buildings that should never
+have been built.
+
+138
+00:10:19,900 --> 00:10:23,996
+SiteTrust is the record that makes a promise
+checkable.
+
+139
+00:10:24,346 --> 00:10:28,029
+We are raising to run the pilot and sign the
+partners.
+
+140
+00:10:28,579 --> 00:10:31,810
+SiteTrust. Build with people you can check.
+

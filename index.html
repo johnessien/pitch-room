@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch Room</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,300..900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3F4EF;--ink:#13294B;--ink2:#2C4266;--muted:#5E6A79;--y:#F2B705;--line:#C9CFC4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 'Archivo',system-ui,sans-serif;
+ background-image:linear-gradient(rgba(19,41,75,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(19,41,75,.045) 1px,transparent 1px);background-size:32px 32px}
+main{max-width:1120px;margin:0 auto;padding:clamp(40px,8vw,96px) max(5vw,18px)}
+h1{font-size:clamp(40px,6vw,76px);font-weight:800;font-stretch:115%;letter-spacing:-.03em;line-height:1;margin:0 0 14px}
+p.lead{font-size:19px;color:var(--ink2);max-width:56ch;margin:0 0 44px}
+h2{font-size:26px;font-stretch:108%;margin:40px 0 14px;display:flex;align-items:center;gap:12px}
+h2 i{width:30px;height:5px;background:var(--y);border-radius:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+a.card{display:flex;flex-direction:column;gap:6px;min-height:150px;padding:20px;border-radius:14px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}
+a.card:hover,a.card:focus-visible{transform:translateY(-3px);box-shadow:0 18px 36px -22px rgba(19,41,75,.6);outline:none}
+a.card.main{background:var(--ink);color:#fff}
+a.card b{font-size:20px;font-stretch:106%}
+a.card span{color:var(--muted);font-size:15px}
+a.card.main span{color:#C9D3E3}
+a.card em{margin-top:auto;font-style:normal;font-weight:650;font-size:14px;color:var(--ink2)}
+a.card.main em{color:var(--y)}
+footer{margin-top:56px;font-size:13px;color:var(--muted)}
+</style></head><body><main>
+<h1>Pitch Room</h1>
+<p class="lead">Presentations, films and working prototypes for building-sector ventures in Ghana. Every prototype uses sample data, and payments, registries and agency desks are simulated.</p>
+
+<h2><i></i>SiteTrust</h2>
+<div class="grid">
+ <a class="card main" href="sitetrust/"><b>Investor deck</b><span>Fifteen interactive slides: escrow by stage, nine revenue lines, the fee split and a live five-year model.</span><em>Open the deck</em></a>
+ <a class="card" href="sitetrust/SiteTrust-investor-film.mp4"><b>Investor film</b><span>Ten and a half minutes on the real product, from hiring a builder to the last payment.</span><em>Watch the film</em></a>
+ <a class="card" href="sitetrust/app/"><b>Working prototype</b><span>Owner, contractor and operations workspaces, the stage case file and the build record.</span><em>Try the prototype</em></a>
+</div>
+
+<h2><i></i>SiteProve</h2>
+<div class="grid">
+ <a class="card main" href="siteprove/"><b>Investor Room</b><span>Twelve sideways slides: a 3D district, money flows, the price book and a five-year model.</span><em>Open the deck</em></a>
+ <a class="card" href="siteprove/app/"><b>Working prototype</b><span>Certified buildings, the materials map, vendor checks, agency desks and certificates.</span><em>Try the prototype</em></a>
+</div>
+<footer>Prototypes, November 2026. Figures in the decks are samples to be tested in pilots.</footer>
+</main></body></html>
