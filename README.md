@@ -1,6 +1,6 @@
 # Pitch Room
 
-Investor presentations, films and working prototypes for SiteTrust and SiteProve.
+Investor presentations, films, proposals and working prototypes for the sponsor portfolio: SiteTrust, SiteProve, SpendTrail and the Venture Portfolio overview.
 
 Live site: https://johnessien.github.io/pitch-room/
 
